@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Corrida Kids 2026 | Colégio Força Máxima</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
@@ -17,12 +17,14 @@
             --bg-gray: #f0f2f5;
             --text-color: #333;
             --dualdevs-black: #1a1a1a;
+            --success-green: #28a745;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body { font-family: 'Poppins', sans-serif; background-color: var(--bg-gray); color: var(--text-color); overflow-x: hidden; }
 
-        /* BARRA DUALDEVS TECH */
+        /* BARRA DUALDEVS */
         .dualdevs-header {
             background: var(--dualdevs-black);
             color: rgba(255,255,255,0.7);
@@ -34,6 +36,7 @@
         }
         .dualdevs-header a { color: var(--fm-yellow); text-decoration: none; font-weight: 800; }
 
+        /* NAV */
         nav {
             background: var(--white);
             padding: 15px 5%;
@@ -47,33 +50,223 @@
         }
         .logo-fm { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--fm-blue); font-size: 1.3rem; }
         .logo-fm span { color: var(--fm-yellow); }
-
         .nav-links a { text-decoration: none; color: var(--fm-blue); font-weight: 600; margin-left: 20px; font-size: 0.85rem; }
         .btn-social-ig { background: linear-gradient(45deg, #f09433, #bc1888); color: white !important; padding: 8px 18px; border-radius: 20px; }
 
+        /* HERO */
         .hero {
-            background: linear-gradient(45deg, rgba(0, 51, 102, 0.9), rgba(0, 51, 102, 0.7)), 
+            background: linear-gradient(135deg, rgba(0,34,68,0.95) 0%, rgba(0,51,102,0.85) 100%),
                         url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=1470&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
             color: var(--white);
-            padding: 100px 20px;
+            padding: 100px 20px 140px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
-        .hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 800; text-transform: uppercase; }
-        .hero h1 span { color: var(--fm-yellow); }
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 80px;
+            background: var(--bg-gray);
+            clip-path: ellipse(55% 100% at 50% 100%);
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--fm-yellow);
+            color: var(--fm-blue);
+            font-weight: 800;
+            font-size: 0.75rem;
+            padding: 6px 18px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        .hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 900; text-transform: uppercase; line-height: 1.1; }
+        .hero h1 span { color: var(--fm-yellow); display: block; }
+        .hero-sub { font-size: 1rem; margin-top: 15px; opacity: 0.85; letter-spacing: 3px; text-transform: uppercase; }
+        .hero-cta {
+            display: inline-block;
+            margin-top: 35px;
+            background: var(--fm-yellow);
+            color: var(--fm-blue);
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255,215,0,0.4); }
 
-        .main-container { max-width: 1100px; margin: -60px auto 60px; padding: 0 20px; }
+        /* MAIN */
+        .main-container { max-width: 1100px; margin: 0 auto 60px; padding: 0 20px; }
+        
+        /* SEÇÃO SOBRE */
+        .section { margin-bottom: 50px; }
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: var(--fm-blue);
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .section-title span { color: var(--fm-yellow); }
+        .section-line { width: 60px; height: 5px; background: var(--fm-yellow); border-radius: 5px; margin-bottom: 25px; }
 
+        .about-card {
+            background: var(--fm-blue);
+            color: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-card h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; font-weight: 800; margin-bottom: 15px; }
+        .about-card h3 span { color: var(--fm-yellow); }
+        .about-card p { opacity: 0.9; line-height: 1.8; font-size: 0.95rem; }
+        .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .stat-box { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; text-align: center; border: 1px solid rgba(255,215,0,0.3); }
+        .stat-box .num { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 900; color: var(--fm-yellow); }
+        .stat-box .lbl { font-size: 0.75rem; opacity: 0.8; }
+
+        /* DATA E LOCAL */
         .event-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 30px; }
         .info-card { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
-        .info-card-header { background: var(--fm-blue); color: var(--white); padding: 15px; text-align: center; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; }
+        .info-card-header { background: var(--fm-blue); color: var(--white); padding: 15px; text-align: center; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
         .info-card-body { padding: 25px; }
-        .info-card-body h3 { color: var(--fm-blue); margin-bottom: 12px; }
+        .info-card-body h3 { color: var(--fm-blue); margin-bottom: 12px; font-size: 1rem; }
         .info-card-body ul { list-style: none; }
-        .info-card-body ul li { margin-bottom: 10px; display: flex; align-items: center; }
-        .info-card-body ul li i { color: var(--fm-yellow); margin-right: 12px; }
+        .info-card-body ul li { margin-bottom: 10px; display: flex; align-items: center; font-size: 0.9rem; }
+        .info-card-body ul li i { color: var(--fm-yellow); margin-right: 12px; width: 18px; }
 
+        .map-btn {
+            display: flex; align-items: center; justify-content: center;
+            background: #ea4335; color: white; text-decoration: none;
+            padding: 12px; border-radius: 10px; margin-top: 15px;
+            font-weight: 700; font-size: 0.9rem; gap: 8px;
+            transition: opacity 0.2s;
+        }
+        .map-btn:hover { opacity: 0.9; }
+
+        /* CATEGORIAS */
+        .categories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .category-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            border-top: 5px solid var(--fm-blue);
+            transition: transform 0.2s;
+        }
+        .category-card:hover { transform: translateY(-5px); }
+        .category-card.baby { border-top-color: #FF9F40; }
+        .category-card.kids { border-top-color: #4BC0C0; }
+        .category-card.junior { border-top-color: #36A2EB; }
+        .category-card.teen { border-top-color: #9966FF; }
+        .category-card.juvenil { border-top-color: #FF6384; }
+        .category-icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .category-name { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1rem; color: var(--fm-blue); text-transform: uppercase; }
+        .category-age { font-size: 0.8rem; color: #666; margin: 5px 0; }
+        .category-dist { font-size: 1.5rem; font-weight: 800; color: var(--fm-blue); font-family: 'Montserrat', sans-serif; }
+        .category-dist small { font-size: 0.75rem; font-weight: 600; color: #999; }
+        .category-badge { display: inline-block; margin-top: 8px; background: var(--bg-gray); color: var(--fm-blue); font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 10px; text-transform: uppercase; }
+
+        /* KIT */
+        .kit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .kit-item { background: var(--white); border-radius: 14px; padding: 25px 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .kit-icon { font-size: 2.2rem; margin-bottom: 10px; }
+        .kit-name { font-size: 0.85rem; font-weight: 700; color: var(--fm-blue); }
+
+        /* GUIA DE CAMISETAS */
+        .shirt-guide {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+        .shirt-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.85rem; }
+        .shirt-table th { background: var(--fm-blue); color: var(--white); padding: 12px 15px; text-align: left; font-weight: 700; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
+        .shirt-table th:first-child { border-radius: 8px 0 0 0; }
+        .shirt-table th:last-child { border-radius: 0 8px 0 0; }
+        .shirt-table td { padding: 11px 15px; border-bottom: 1px solid #f0f0f0; }
+        .shirt-table tr:hover td { background: #f9f9f9; }
+        .shirt-table tr:last-child td { border-bottom: none; }
+        .size-badge { display: inline-block; background: var(--fm-blue); color: var(--white); font-weight: 800; font-size: 0.9rem; padding: 3px 12px; border-radius: 8px; }
+
+        /* RETIRADA DO KIT */
+        .kit-pickup {
+            background: linear-gradient(135deg, var(--fm-blue), var(--fm-dark-blue));
+            border-radius: 20px;
+            padding: 35px;
+            color: var(--white);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        .kit-pickup h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.3rem; margin-bottom: 15px; }
+        .kit-pickup h3 span { color: var(--fm-yellow); }
+        .pickup-details { list-style: none; }
+        .pickup-details li { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 0.9rem; opacity: 0.95; }
+        .pickup-details li i { color: var(--fm-yellow); width: 20px; flex-shrink: 0; }
+        .pickup-photo-placeholder {
+            background: rgba(255,255,255,0.1);
+            border-radius: 14px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(255,215,0,0.4);
+            gap: 10px;
+            text-align: center;
+            padding: 20px;
+        }
+        .pickup-photo-placeholder i { font-size: 2.5rem; color: var(--fm-yellow); }
+        .pickup-photo-placeholder p { font-size: 0.8rem; opacity: 0.7; }
+        .pickup-photo-placeholder strong { font-size: 0.9rem; }
+
+        /* PAGAMENTO */
+        .payment-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+        .payment-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+        .payment-opt {
+            border: 2px solid #eee;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            transition: border-color 0.2s;
+        }
+        .payment-opt:hover { border-color: var(--fm-blue); }
+        .payment-opt i { font-size: 2rem; color: var(--fm-blue); margin-bottom: 10px; }
+        .payment-opt strong { display: block; font-size: 0.9rem; color: var(--fm-blue); margin-bottom: 5px; }
+        .payment-opt p { font-size: 0.8rem; color: #666; }
+        .payment-note {
+            background: #FFF9E6;
+            border-left: 4px solid var(--fm-yellow);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #7a6000;
+        }
+        .payment-note strong { color: var(--fm-blue); }
+
+        /* FORMULÁRIO */
         .form-card {
             background: var(--white);
             padding: 45px;
@@ -83,11 +276,20 @@
         }
         .form-header { text-align: center; margin-bottom: 35px; }
         .form-header h2 { color: var(--fm-blue); font-size: 1.8rem; font-family: 'Montserrat'; font-weight: 800; }
+        .form-header p { color: #666; margin-top: 8px; font-size: 0.9rem; }
 
         .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .full { grid-column: span 2; }
-        label { display: block; font-weight: 700; font-size: 0.8rem; margin-bottom: 6px; color: var(--fm-blue); }
-        input, select { width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 10px; font-size: 1rem; }
+        
+        label { display: block; font-weight: 700; font-size: 0.78rem; margin-bottom: 6px; color: var(--fm-blue); text-transform: uppercase; letter-spacing: 0.5px; }
+        input, select { width: 100%; padding: 14px 16px; border: 2px solid #eee; border-radius: 10px; font-size: 0.95rem; font-family: 'Poppins', sans-serif; transition: border-color 0.2s; outline: none; }
+        input:focus, select:focus { border-color: var(--fm-blue); }
+        input[type="checkbox"] { width: auto; margin-right: 10px; accent-color: var(--fm-blue); }
+
+        .checkbox-group { display: flex; align-items: flex-start; gap: 10px; }
+        .checkbox-group input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
+        .checkbox-group label { font-size: 0.82rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: #444; margin: 0; }
+        .checkbox-group label a { color: var(--fm-blue); font-weight: 700; }
 
         .btn-submit {
             grid-column: span 2;
@@ -97,31 +299,161 @@
             padding: 20px;
             border-radius: 12px;
             font-weight: 800;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             cursor: pointer;
             text-transform: uppercase;
-            margin-top: 15px;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            transition: background 0.2s, transform 0.2s;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .btn-submit:hover { background: var(--fm-dark-blue); transform: translateY(-2px); }
+        .btn-submit:disabled { background: #aaa; cursor: not-allowed; transform: none; }
+
+        /* TELA DE CONFIRMAÇÃO */
+        #confirmation-screen {
+            display: none;
+            background: var(--white);
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+        .confirm-icon { font-size: 5rem; margin-bottom: 20px; }
+        #confirmation-screen h2 { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--success-green); margin-bottom: 15px; }
+        #confirmation-screen p { color: #555; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.7; }
+        .confirm-box {
+            background: #f9f9f9;
+            border-radius: 14px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: left;
+        }
+        .confirm-box h4 { color: var(--fm-blue); font-weight: 700; margin-bottom: 12px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+        .confirm-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 0.88rem; }
+        .confirm-row:last-child { border-bottom: none; }
+        .confirm-row strong { color: var(--fm-blue); }
+        .print-notice {
+            background: #FFF3CD;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-size: 0.85rem;
+            color: #856404;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .print-notice i { font-size: 1.3rem; flex-shrink: 0; }
+        .btn-print {
+            background: var(--fm-yellow);
+            color: var(--fm-blue);
+            border: none;
+            padding: 14px 35px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 10px;
+            font-family: 'Poppins', sans-serif;
         }
 
+        /* REGULAMENTO MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 30px 20px;
+        }
+        .modal-overlay.active { display: flex; align-items: flex-start; justify-content: center; }
+        .modal-box {
+            background: var(--white);
+            border-radius: 20px;
+            max-width: 750px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            margin: auto;
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: #eee;
+            border: none;
+            border-radius: 50%;
+            width: 36px; height: 36px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .modal-box h2 { font-family: 'Montserrat', sans-serif; color: var(--fm-blue); font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; text-transform: uppercase; }
+        .modal-box h3 { color: var(--fm-blue); font-size: 1rem; margin: 20px 0 8px; font-weight: 700; }
+        .modal-box p, .modal-box li { font-size: 0.88rem; line-height: 1.8; color: #444; }
+        .modal-box ol, .modal-box ul { padding-left: 20px; }
+        .modal-box .highlight { background: #FFF9E6; border-left: 3px solid var(--fm-yellow); padding: 12px 15px; border-radius: 5px; margin: 15px 0; font-size: 0.85rem; color: #7a6000; }
+
+        /* CONTATO */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        .contact-card { background: var(--white); border-radius: 15px; padding: 25px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .contact-card i { font-size: 2rem; margin-bottom: 10px; }
+        .contact-card.wa i { color: #25D366; }
+        .contact-card.ig i { color: #bc1888; }
+        .contact-card.em i { color: var(--fm-blue); }
+        .contact-card h4 { font-weight: 700; color: var(--fm-blue); margin-bottom: 8px; font-size: 0.9rem; }
+        .contact-card a { color: #555; font-size: 0.85rem; text-decoration: none; }
+        .contact-card a:hover { color: var(--fm-blue); }
+
+        /* WHATSAPP FLOAT */
         .whatsapp-float {
             position: fixed; bottom: 30px; right: 30px;
             background-color: #25d366; color: #FFF;
             border-radius: 50px; width: 65px; height: 65px;
             display: flex; align-items: center; justify-content: center;
             font-size: 30px; z-index: 1000; text-decoration: none;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+            transition: transform 0.2s;
         }
+        .whatsapp-float:hover { transform: scale(1.1); }
 
+        /* FOOTER */
         footer { text-align: center; padding: 50px 20px; background: var(--fm-blue); color: white; }
+        footer p { opacity: 0.8; margin-bottom: 10px; font-size: 0.9rem; }
         .footer-dualdevs-link {
-            display: inline-block; margin-top: 20px; font-size: 0.75rem;
+            display: inline-block; margin-top: 15px; font-size: 0.75rem;
             color: var(--fm-yellow); text-decoration: none; font-weight: 800;
             border: 1px solid rgba(255,215,0,0.3); padding: 8px 15px; border-radius: 5px;
         }
 
-        @media (max-width: 850px) {
-            .event-info-grid, .grid-form { grid-template-columns: 1fr; }
+        /* RESPONSIVO */
+        @media (max-width: 900px) {
+            .categories-grid { grid-template-columns: repeat(2, 1fr); }
+            .kit-grid { grid-template-columns: repeat(2, 1fr); }
+            .payment-options { grid-template-columns: 1fr 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .about-card { grid-template-columns: 1fr; }
+            .kit-pickup { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 700px) {
+            .event-info-grid { grid-template-columns: 1fr; }
+            .grid-form { grid-template-columns: 1fr; }
             .full { grid-column: span 1; }
+            .btn-submit { grid-column: span 1; }
             .nav-links { display: none; }
+            .categories-grid { grid-template-columns: repeat(2, 1fr); }
+            .form-card { padding: 25px; }
+            .payment-options { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .categories-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media print {
+            .whatsapp-float, nav, .dualdevs-header, footer, .btn-print { display: none !important; }
+            #confirmation-screen { box-shadow: none; }
         }
     </style>
 </head>
@@ -134,6 +466,9 @@
     <nav>
         <div class="logo-fm">FORÇA MÁXIMA <span>RUN</span></div>
         <div class="nav-links">
+            <a href="#categorias">Categorias</a>
+            <a href="#inscricao">Inscrição</a>
+            <a href="#contato">Contato</a>
             <a href="https://www.instagram.com/colegio.forcamaximajdprimavera" target="_blank" class="btn-social-ig">
                 <i class="fab fa-instagram"></i> INSTAGRAM
             </a>
@@ -141,133 +476,657 @@
     </nav>
 
     <section class="hero">
-        <h1>CORRIDA KIDS <br><span>ESTRELAS DA FORÇA</span></h1>
-        <p>EDIÇÃO JARDIM PRIMAVERA 2026</p>
+        <div class="hero-badge">🏃 Outubro 2026 • Edição Jardim Primavera</div>
+        <h1>CORRIDA KIDS<span>ESTRELAS DA FORÇA</span></h1>
+        <p class="hero-sub">Colégio Força Máxima — Jd. Primavera</p>
+        <a href="#inscricao" class="hero-cta">Inscreva-se agora</a>
     </section>
 
     <div class="main-container">
-        
-        <div class="event-info-grid">
-            <div class="info-card">
-                <div class="info-card-header">Localização e Data</div>
-                <div class="info-card-body">
-                    <h3>📍 Detalhes do Evento</h3>
-                    <ul>
-                        <li><i class="fas fa-calendar-alt"></i> 25 de Outubro de 2026 (Domingo)</li>
-                        <li><i class="fas fa-clock"></i> Início: 08h00</li>
-                        <li><i class="fas fa-map-marker-alt"></i> Rua Lúcia, 15 - Jd. Primavera</li>
-                    </ul>
-                    <a href="http://googleusercontent.com/maps.google.com/5" target="_blank" style="display: flex; align-items: center; justify-content: center; background: #ea4335; color: white; text-decoration: none; padding: 12px; border-radius: 10px; margin-top: 15px; font-weight: 700; font-size: 0.9rem;">
-                        <i class="fas fa-directions" style="margin-right: 8px;"></i> VER ROTA
-                    </a>
-                </div>
-            </div>
 
-            <div class="info-card">
-                <div class="info-card-header">Kit do Pequeno Atleta</div>
-                <div class="info-card-body">
-                    <h3>🎁 O que está incluso?</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Camiseta Dry-Fit Oficial</li>
-                        <li><i class="fas fa-check-circle"></i> Medalha de Participação</li>
-                        <li><i class="fas fa-check-circle"></i> Número de Peito e Lanche</li>
-                    </ul>
+        <!-- SOBRE -->
+        <div class="section" style="margin-top: 40px;">
+            <h2 class="section-title">Sobre o <span>Evento</span></h2>
+            <div class="section-line"></div>
+            <div class="about-card">
+                <div>
+                    <h3>O <span>Colégio Força Máxima</span> apresenta</h3>
+                    <p>O Colégio Força Máxima é uma instituição de ensino comprometida com o desenvolvimento integral das crianças, unindo educação de qualidade, esporte e saúde. Neste espírito, nasce a <strong>Corrida Kids — Estrelas da Força 2026</strong>: um evento pensado para promover o movimento, a alegria e a saudável competição entre os pequenos atletas.</p>
+                    <p style="margin-top:12px;">A corrida acontece ao ar livre, com percursos adaptados para cada faixa etária, acompanhamento de profissionais de educação física e toda a segurança que os nossos pequenos merecem.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <div class="num">5</div>
+                        <div class="lbl">Categorias</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="num">3 a 17</div>
+                        <div class="lbl">Anos</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="num">25/10</div>
+                        <div class="lbl">Data do Evento</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="num">08h00</div>
+                        <div class="lbl">Início</div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="form-card">
-            <div class="form-header">
-                <h2>PRÉ-INSCRIÇÃO E CONTATO</h2>
-                <p>Preencha os dados e receba o checklist completo.</p>
+        <!-- DATA E LOCAL -->
+        <div class="section">
+            <h2 class="section-title">Data e <span>Local</span></h2>
+            <div class="section-line"></div>
+            <div class="event-info-grid">
+                <div class="info-card">
+                    <div class="info-card-header">📅 Data e Horário</div>
+                    <div class="info-card-body">
+                        <h3>Detalhes do Evento</h3>
+                        <ul>
+                            <li><i class="fas fa-calendar-alt"></i> <strong>25 de Outubro de 2026</strong> (Domingo)</li>
+                            <li><i class="fas fa-clock"></i> Abertura dos portões: 07h30</li>
+                            <li><i class="fas fa-flag-checkered"></i> Largada: 08h00</li>
+                            <li><i class="fas fa-sun"></i> Encerramento previsto: 12h00</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-header">📍 Localização</div>
+                    <div class="info-card-body">
+                        <h3>Onde acontece?</h3>
+                        <ul>
+                            <li><i class="fas fa-school"></i> Colégio Força Máxima</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Rua Lúcia, 15 — Jd. Primavera</li>
+                            <li><i class="fas fa-city"></i> Duque de Caxias — RJ</li>
+                        </ul>
+                        <a href="https://maps.google.com/maps?q=Rua+Lucia,+15+Jardim+Primavera+Duque+de+Caxias" target="_blank" class="map-btn">
+                            <i class="fas fa-directions"></i> VER ROTA NO MAPS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORIAS -->
+        <div class="section" id="categorias">
+            <h2 class="section-title">Categorias e <span>Percursos</span></h2>
+            <div class="section-line"></div>
+            <p style="margin-bottom:25px; color:#555; font-size:0.9rem;">A distância é adaptada à faixa etária de cada pequeno atleta. Selecione a categoria correta no formulário de inscrição.</p>
+            <div class="categories-grid">
+                <div class="category-card baby">
+                    <div class="category-icon">👶</div>
+                    <div class="category-name">Baby</div>
+                    <div class="category-age">3 anos</div>
+                    <div class="category-dist">30 <small>metros</small></div>
+                    <div class="category-badge">baby run</div>
+                </div>
+                <div class="category-card kids">
+                    <div class="category-icon">🧒</div>
+                    <div class="category-name">Kids</div>
+                    <div class="category-age">4 a 6 anos</div>
+                    <div class="category-dist">50 <small>metros</small></div>
+                    <div class="category-badge">kids run</div>
+                </div>
+                <div class="category-card junior">
+                    <div class="category-icon">🏃</div>
+                    <div class="category-name">Júnior</div>
+                    <div class="category-age">7 a 9 anos</div>
+                    <div class="category-dist">100 <small>metros</small></div>
+                    <div class="category-badge">junior run</div>
+                </div>
+                <div class="category-card teen">
+                    <div class="category-icon">🏅</div>
+                    <div class="category-name">Teen</div>
+                    <div class="category-age">10 a 12 anos</div>
+                    <div class="category-dist">1 <small>km</small></div>
+                    <div class="category-badge">teen run</div>
+                </div>
+                <div class="category-card juvenil">
+                    <div class="category-icon">🥇</div>
+                    <div class="category-name">Juvenil</div>
+                    <div class="category-age">13 a 17 anos</div>
+                    <div class="category-dist">3 <small>km</small></div>
+                    <div class="category-badge">juvenil run</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KIT DO ATLETA -->
+        <div class="section">
+            <h2 class="section-title">Kit do Pequeno <span>Atleta</span></h2>
+            <div class="section-line"></div>
+            <div class="kit-grid">
+                <div class="kit-item">
+                    <div class="kit-icon">👕</div>
+                    <div class="kit-name">Camiseta Dry-Fit Oficial</div>
+                </div>
+                <div class="kit-item">
+                    <div class="kit-icon">🏅</div>
+                    <div class="kit-name">Medalha de Participação</div>
+                </div>
+                <div class="kit-item">
+                    <div class="kit-icon">🔢</div>
+                    <div class="kit-name">Número de Peito</div>
+                </div>
+                <div class="kit-item">
+                    <div class="kit-icon">🥪</div>
+                    <div class="kit-name">Lanche Especial</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GUIA DE CAMISETAS -->
+        <div class="section">
+            <h2 class="section-title">Guia de <span>Tamanhos</span></h2>
+            <div class="section-line"></div>
+            <div class="shirt-guide">
+                <p style="color:#555; font-size:0.9rem; margin-bottom:5px;">Consulte a tabela abaixo para escolher o tamanho correto da camiseta no momento da inscrição. As medidas são em centímetros (cm).</p>
+                <table class="shirt-table">
+                    <thead>
+                        <tr>
+                            <th>Tamanho</th>
+                            <th>Idade Ref.</th>
+                            <th>Busto (cm)</th>
+                            <th>Comprimento (cm)</th>
+                            <th>Indicado para</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="size-badge">2</span></td>
+                            <td>2–3 anos</td>
+                            <td>27 cm</td>
+                            <td>38 cm</td>
+                            <td>Baby (3 anos)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">4</span></td>
+                            <td>4–5 anos</td>
+                            <td>30 cm</td>
+                            <td>42 cm</td>
+                            <td>Kids (4–6 anos)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">6</span></td>
+                            <td>6–7 anos</td>
+                            <td>33 cm</td>
+                            <td>46 cm</td>
+                            <td>Kids (4–6 anos)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">8</span></td>
+                            <td>8–9 anos</td>
+                            <td>36 cm</td>
+                            <td>50 cm</td>
+                            <td>Júnior (7–9 anos)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">10</span></td>
+                            <td>10–11 anos</td>
+                            <td>39 cm</td>
+                            <td>54 cm</td>
+                            <td>Teen (10–12 anos)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">12</span></td>
+                            <td>12–13 anos</td>
+                            <td>42 cm</td>
+                            <td>58 cm</td>
+                            <td>Teen / Juvenil</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">P</span></td>
+                            <td>14–15 anos</td>
+                            <td>45 cm</td>
+                            <td>62 cm</td>
+                            <td>Juvenil (13–17 anos)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="size-badge">M</span></td>
+                            <td>16–17 anos</td>
+                            <td>48 cm</td>
+                            <td>65 cm</td>
+                            <td>Juvenil (13–17 anos)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size:0.78rem; color:#888; margin-top:12px;"><i class="fas fa-info-circle"></i> As medidas de busto referem-se a cada lado do tecido (largura total = dobro). Em caso de dúvida, prefira um tamanho maior.</p>
+            </div>
+        </div>
+
+        <!-- RETIRADA DO KIT -->
+        <div class="section">
+            <h2 class="section-title">Retirada do <span>Kit</span></h2>
+            <div class="section-line"></div>
+            <div class="kit-pickup">
+                <div>
+                    <h3>📦 Quando e Onde <span>Retirar?</span></h3>
+                    <ul class="pickup-details">
+                        <li><i class="fas fa-calendar-check"></i> <strong>Data:</strong> 22 e 23 de Outubro de 2026</li>
+                        <li><i class="fas fa-clock"></i> <strong>Horário:</strong> 8h00 às 17h00</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <strong>Local:</strong> Secretaria do Colégio Força Máxima</li>
+                        <li><i class="fas fa-id-card"></i> Apresentar RG ou CPF e comprovante de inscrição</li>
+                        <li><i class="fas fa-exclamation-triangle" style="color:#FFD700;"></i> Kits não retirados não serão entregues no dia do evento</li>
+                    </ul>
+                </div>
+                <div class="pickup-photo-placeholder">
+                    <i class="fas fa-camera"></i>
+                    <strong>Foto da Retirada dos Kits</strong>
+                    <p>Adicione aqui uma foto da secretaria ou do local de retirada para orientar melhor os responsáveis.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGAMENTO -->
+        <div class="section">
+            <h2 class="section-title">Taxa de <span>Inscrição</span></h2>
+            <div class="section-line"></div>
+            <div class="payment-card">
+                <p style="color:#555; font-size:0.9rem;">A taxa de inscrição inclui o Kit Completo do Pequeno Atleta (camiseta, medalha, número de peito e lanche). O pagamento deve ser realizado em até <strong>3 dias úteis</strong> após o envio do formulário, para garantir a vaga.</p>
+                <div class="payment-options">
+                    <div class="payment-opt">
+                        <i class="fas fa-qrcode"></i>
+                        <strong>PIX</strong>
+                        <p>Chave: <strong>(21) 97574-0597</strong><br>Confirmação imediata</p>
+                    </div>
+                    <div class="payment-opt">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <strong>Dinheiro</strong>
+                        <p>Pague diretamente na secretaria da escola</p>
+                    </div>
+                    <div class="payment-opt">
+                        <i class="fas fa-credit-card"></i>
+                        <strong>Cartão / Transferência</strong>
+                        <p>Entre em contato via WhatsApp para mais detalhes</p>
+                    </div>
+                </div>
+                <div class="payment-note">
+                    <strong>⚠️ Importante:</strong> Após o pagamento, envie o comprovante pelo WhatsApp <strong>(21) 97574-0597</strong> para confirmar sua inscrição. A vaga só é garantida com o pagamento confirmado.
+                </div>
+            </div>
+        </div>
+
+        <!-- FORMULÁRIO -->
+        <div class="section" id="inscricao">
+            <h2 class="section-title">Faça sua <span>Inscrição</span></h2>
+            <div class="section-line"></div>
+
+            <!-- FORMULÁRIO PRINCIPAL -->
+            <div id="form-wrapper" class="form-card">
+                <div class="form-header">
+                    <h2>📋 FICHA DE INSCRIÇÃO</h2>
+                    <p>Preencha todos os campos. Após o envio, você receberá a confirmação e será redirecionado ao WhatsApp.</p>
+                </div>
+
+                <form id="leadForm"
+                      action="https://formspree.io/f/SEU_ID_FORMSPREE"
+                      method="POST"
+                      class="grid-form">
+
+                    <!-- Campo oculto para número de inscrição -->
+                    <input type="hidden" name="numero_inscricao" id="numero_inscricao_hidden">
+
+                    <!-- DADOS DO RESPONSÁVEL -->
+                    <div class="full" style="background:#f9f9f9; padding:15px 20px; border-radius:10px; border-left:4px solid var(--fm-blue);">
+                        <strong style="color:var(--fm-blue); font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">👤 Dados do Responsável Legal</strong>
+                    </div>
+
+                    <div class="full">
+                        <label>Nome Completo do Responsável *</label>
+                        <input type="text" name="nome_responsavel" placeholder="Digite seu nome completo" required>
+                    </div>
+                    <div>
+                        <label>WhatsApp (com DDD) *</label>
+                        <input type="tel" name="telefone" placeholder="(21) 99339-6504" required>
+                    </div>
+                    <div>
+                        <label>E-mail para Contato *</label>
+                        <input type="email" name="email" placeholder="exemplo@email.com" required>
+                    </div>
+                    <div>
+                        <label>Grau de Parentesco com a Criança *</label>
+                        <select name="parentesco" required>
+                            <option value="">Selecione...</option>
+                            <option value="Pai">Pai</option>
+                            <option value="Mãe">Mãe</option>
+                            <option value="Avô/Avó">Avô / Avó</option>
+                            <option value="Tio/Tia">Tio / Tia</option>
+                            <option value="Responsável Legal">Responsável Legal</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                    <div></div>
+
+                    <!-- DADOS DA CRIANÇA -->
+                    <div class="full" style="background:#f9f9f9; padding:15px 20px; border-radius:10px; border-left:4px solid var(--fm-yellow);">
+                        <strong style="color:var(--fm-blue); font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">🏃 Dados do Pequeno Atleta</strong>
+                    </div>
+
+                    <div>
+                        <label>Nome Completo da Criança *</label>
+                        <input type="text" name="nome_crianca" placeholder="Nome do(a) filho(a)" required>
+                    </div>
+                    <div>
+                        <label>Data de Nascimento *</label>
+                        <input type="date" name="data_nascimento" required>
+                    </div>
+                    <div>
+                        <label>Categoria (conforme idade) *</label>
+                        <select name="categoria" id="categoria_select" required>
+                            <option value="">Selecione a categoria...</option>
+                            <option value="Baby (3 anos) — 30 metros">🐣 Baby (3 anos) — 30 metros</option>
+                            <option value="Kids (4 a 6 anos) — 50 metros">🧒 Kids (4 a 6 anos) — 50 metros</option>
+                            <option value="Júnior (7 a 9 anos) — 100 metros">🏃 Júnior (7 a 9 anos) — 100 metros</option>
+                            <option value="Teen (10 a 12 anos) — 1 km">🏅 Teen (10 a 12 anos) — 1 km</option>
+                            <option value="Juvenil (13 a 17 anos) — 3 km">🥇 Juvenil (13 a 17 anos) — 3 km</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Tamanho da Camiseta *</label>
+                        <select name="tamanho_camiseta" required>
+                            <option value="">Selecione o tamanho...</option>
+                            <option value="Tam. 2 (2–3 anos)">Tam. 2 — 2 a 3 anos</option>
+                            <option value="Tam. 4 (4–5 anos)">Tam. 4 — 4 a 5 anos</option>
+                            <option value="Tam. 6 (6–7 anos)">Tam. 6 — 6 a 7 anos</option>
+                            <option value="Tam. 8 (8–9 anos)">Tam. 8 — 8 a 9 anos</option>
+                            <option value="Tam. 10 (10–11 anos)">Tam. 10 — 10 a 11 anos</option>
+                            <option value="Tam. 12 (12–13 anos)">Tam. 12 — 12 a 13 anos</option>
+                            <option value="Tam. P (14–15 anos)">Tam. P — 14 a 15 anos</option>
+                            <option value="Tam. M (16–17 anos)">Tam. M — 16 a 17 anos</option>
+                        </select>
+                    </div>
+
+                    <!-- APTIDÃO FÍSICA -->
+                    <div class="full" style="background:#f9f9f9; padding:15px 20px; border-radius:10px; border-left:4px solid #28a745;">
+                        <strong style="color:var(--fm-blue); font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">✅ Aptidão e Saúde</strong>
+                    </div>
+
+                    <div class="full">
+                        <div class="checkbox-group">
+                            <input type="checkbox" name="apto_fisicamente" value="Sim, apto(a) para atividade física" id="apto" required>
+                            <label for="apto">Declaro que a criança está <strong>apta e em boas condições de saúde</strong> para a prática de atividade física, e que não há restrição médica que impeça sua participação na corrida. *</label>
+                        </div>
+                    </div>
+
+                    <!-- REGULAMENTO -->
+                    <div class="full" style="background:#f9f9f9; padding:15px 20px; border-radius:10px; border-left:4px solid #dc3545;">
+                        <strong style="color:var(--fm-blue); font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">📄 Regulamento e Termos</strong>
+                    </div>
+
+                    <div class="full">
+                        <div class="checkbox-group">
+                            <input type="checkbox" name="aceite_regulamento" value="Li e aceito o regulamento" id="regulamento" required>
+                            <label for="regulamento">Li, entendi e concordo com o <a href="#" onclick="abrirRegulamento(); return false;">Regulamento Oficial do Evento</a> e com os Termos de Participação, isentando o Colégio Força Máxima de responsabilidades em caso de acidentes decorrentes de condições pré-existentes de saúde não declaradas. *</label>
+                        </div>
+                    </div>
+
+                    <div class="full">
+                        <div class="checkbox-group">
+                            <input type="checkbox" name="uso_imagem" value="Autorizo uso de imagem" id="imagem">
+                            <label for="imagem">Autorizo o uso de imagens e vídeos da criança captados durante o evento para fins de divulgação nas redes sociais e materiais do Colégio Força Máxima, sem fins comerciais.</label>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="_subject" value="Nova Inscrição — Corrida Kids 2026">
+                    <input type="hidden" name="_next" value="">
+
+                    <button type="submit" class="btn-submit" id="btn-enviar">
+                        <i class="fas fa-paper-plane"></i> Enviar Inscrição
+                    </button>
+                </form>
             </div>
 
-            <form id="leadForm" class="grid-form">
-                <div class="full">
-                    <label>Nome do Responsável</label>
-                    <input type="text" id="nome_resp" placeholder="Digite seu nome completo" required>
+            <!-- TELA DE CONFIRMAÇÃO -->
+            <div id="confirmation-screen" class="form-card">
+                <div class="confirm-icon">🎉</div>
+                <h2>Inscrição Enviada com Sucesso!</h2>
+                <p>Sua inscrição foi registrada e enviada para a equipe do Colégio Força Máxima. Em breve você receberá o contato da escola para confirmar o pagamento e garantir sua vaga.</p>
+
+                <div class="print-notice">
+                    <i class="fas fa-print"></i>
+                    <div><strong>Tire um print desta tela!</strong> Guarde como comprovante da sua pré-inscrição. Após o pagamento, envie o comprovante via WhatsApp para confirmar sua vaga.</div>
                 </div>
-                <div>
-                    <label>E-mail para contato</label>
-                    <input type="email" id="email_resp" placeholder="exemplo@email.com" required>
+
+                <div class="confirm-box">
+                    <h4>📋 Resumo da Inscrição</h4>
+                    <div class="confirm-row"><span>Nº da Inscrição</span><strong id="conf-numero"></strong></div>
+                    <div class="confirm-row"><span>Responsável</span><strong id="conf-resp"></strong></div>
+                    <div class="confirm-row"><span>E-mail</span><strong id="conf-email"></strong></div>
+                    <div class="confirm-row"><span>WhatsApp</span><strong id="conf-tel"></strong></div>
+                    <div class="confirm-row"><span>Criança</span><strong id="conf-crianca"></strong></div>
+                    <div class="confirm-row"><span>Categoria</span><strong id="conf-categoria"></strong></div>
+                    <div class="confirm-row"><span>Camiseta</span><strong id="conf-camiseta"></strong></div>
+                    <div class="confirm-row"><span>Data de envio</span><strong id="conf-data"></strong></div>
                 </div>
-                <div>
-                    <label>WhatsApp (com DDD)</label>
-                    <input type="tel" id="tel_resp" placeholder="(21) 99339-6504" required>
+
+                <p style="color:#888; font-size:0.82rem;">Após confirmar o pagamento, você receberá o número do peito e as informações completas para o dia do evento.</p>
+
+                <button class="btn-print" onclick="window.print()">
+                    <i class="fas fa-print"></i> Imprimir / Salvar como PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- CONTATO -->
+        <div class="section" id="contato">
+            <h2 class="section-title">Entre em <span>Contato</span></h2>
+            <div class="section-line"></div>
+            <div class="contact-grid">
+                <div class="contact-card wa">
+                    <i class="fab fa-whatsapp"></i>
+                    <h4>WhatsApp</h4>
+                    <a href="https://wa.me/5521975740597" target="_blank">(21) 97574-0597</a>
                 </div>
-                <div>
-                    <label>Nome do Pequeno Atleta</label>
-                    <input type="text" id="nome_crianca" placeholder="Nome do filho(a)" required>
+                <div class="contact-card ig">
+                    <i class="fab fa-instagram"></i>
+                    <h4>Instagram</h4>
+                    <a href="https://www.instagram.com/colegio.forcamaximajdprimavera" target="_blank">@colegio.forcamaximajdprimavera</a>
                 </div>
-                <div>
-                    <label>Idade / Categoria</label>
-                    <select id="idade_crianca" required>
-                        <option value="">Selecione...</option>
-                        <option value="4-5">4 a 5 anos</option>
-                        <option value="6-8">6 a 8 anos</option>
-                        <option value="9-12">9 a 12 anos</option>
-                    </select>
+                <div class="contact-card em">
+                    <i class="fas fa-envelope"></i>
+                    <h4>E-mail</h4>
+                    <a href="mailto:escola@forcamaxima.com.br">escola@forcamaxima.com.br</a>
                 </div>
-                <button type="submit" class="btn-submit">Quero garantir minha vaga</button>
-            </form>
+            </div>
+        </div>
+
+    </div><!-- fim main-container -->
+
+    <!-- MODAL REGULAMENTO -->
+    <div class="modal-overlay" id="modal-regulamento">
+        <div class="modal-box">
+            <button class="modal-close" onclick="fecharRegulamento()"><i class="fas fa-times"></i></button>
+            <h2>📄 Regulamento Oficial — Corrida Kids 2026</h2>
+            <p><em>Colégio Força Máxima — Jardim Primavera | Duque de Caxias – RJ</em></p>
+
+            <div class="highlight">Leia atentamente todas as regras antes de confirmar sua inscrição. A participação no evento implica a aceitação integral deste regulamento.</div>
+
+            <h3>1. DO EVENTO</h3>
+            <p>A Corrida Kids "Estrelas da Força" 2026 é um evento esportivo escolar organizado pelo Colégio Força Máxima, realizado em 25 de outubro de 2026, a partir das 08h00, na Rua Lúcia, 15 — Jardim Primavera, Duque de Caxias – RJ.</p>
+
+            <h3>2. DA PARTICIPAÇÃO</h3>
+            <ol>
+                <li>Podem participar crianças e adolescentes de 3 a 17 anos, matriculadas ou não no Colégio Força Máxima.</li>
+                <li>A participação é condicionada à inscrição prévia, com pagamento da taxa confirmado dentro do prazo.</li>
+                <li>Cada participante deverá estar classificado na categoria correspondente à sua faixa etária na data do evento.</li>
+                <li>Não será permitida a participação de atletas em categorias que não correspondam à sua idade real.</li>
+            </ol>
+
+            <h3>3. DAS CATEGORIAS E PERCURSOS</h3>
+            <ol>
+                <li>Baby (3 anos): 30 metros</li>
+                <li>Kids (4 a 6 anos): 50 metros</li>
+                <li>Júnior (7 a 9 anos): 100 metros</li>
+                <li>Teen (10 a 12 anos): 1 km</li>
+                <li>Juvenil (13 a 17 anos): 3 km</li>
+            </ol>
+
+            <h3>4. DA SAÚDE E RESPONSABILIDADE</h3>
+            <ol>
+                <li>O responsável legal declara, ao concluir a inscrição, que a criança está apta para a prática de atividade física e não possui contraindicação médica.</li>
+                <li>O Colégio Força Máxima não se responsabiliza por acidentes decorrentes de condições de saúde pré-existentes não declaradas no momento da inscrição.</li>
+                <li>Em caso de mal-estar durante a prova, a criança deverá ser atendida imediatamente pela equipe de apoio. O responsável legal deve estar presente ou de prontidão.</li>
+                <li>O responsável legal concorda que o evento é realizado ao ar livre e que condições climáticas adversas poderão influenciar na realização do percurso, sendo decisão da organização a realização ou não da prova.</li>
+                <li>Recomenda-se que as crianças utilizem calçado adequado para corrida, roupa confortável e façam hidratação prévia.</li>
+            </ol>
+
+            <h3>5. DO KIT E DA ENTREGA</h3>
+            <ol>
+                <li>O Kit do Pequeno Atleta inclui: camiseta dry-fit oficial, medalha de participação, número de peito e lanche.</li>
+                <li>A retirada do kit ocorrerá nos dias 22 e 23 de outubro de 2026, das 08h00 às 17h00, na secretaria do colégio.</li>
+                <li>Kits não retirados no prazo não serão distribuídos no dia do evento e não darão direito a reembolso.</li>
+                <li>Para retirada, o responsável deve apresentar RG/CPF e comprovante de inscrição.</li>
+            </ol>
+
+            <h3>6. DO USO DE IMAGEM</h3>
+            <p>O responsável que optar pela autorização de uso de imagem, por meio do formulário de inscrição, concorda que fotografias e vídeos da criança poderão ser utilizados pelo Colégio Força Máxima em suas redes sociais e materiais institucionais, sem qualquer ônus, para fins exclusivamente não comerciais.</p>
+
+            <h3>7. DO CANCELAMENTO E REEMBOLSO</h3>
+            <ol>
+                <li>Não haverá reembolso da taxa de inscrição após a confirmação do pagamento.</li>
+                <li>Em caso de cancelamento do evento por motivo de força maior (condições climáticas extremas, determinação de autoridades sanitárias, etc.), o Colégio Força Máxima comunicará os inscritos e definirá nova data ou devolução da taxa.</li>
+            </ol>
+
+            <h3>8. DA SEGURANÇA</h3>
+            <p>O evento contará com profissionais de educação física, equipe de apoio e primeiros socorros. Os percursos serão sinalizados e monitorados. Os responsáveis devem permanecer nas áreas indicadas para o público durante a largada.</p>
+
+            <h3>9. DISPOSIÇÕES GERAIS</h3>
+            <ol>
+                <li>A inscrição implica a aceitação integral deste regulamento.</li>
+                <li>Casos omissos serão resolvidos pela organização do evento, cuja decisão é soberana.</li>
+                <li>O foro competente para dirimir eventuais litígios é o da Comarca de Duque de Caxias – RJ.</li>
+            </ol>
+
+            <div class="highlight">📞 Dúvidas? Entre em contato: <strong>(21) 97574-0597</strong> ou pelo Instagram <strong>@colegio.forcamaximajdprimavera</strong></div>
+
+            <button onclick="fecharRegulamento()" style="margin-top:20px; background:var(--fm-blue); color:white; border:none; padding:14px 30px; border-radius:10px; font-weight:700; cursor:pointer; width:100%; font-family:'Poppins',sans-serif;">
+                ✅ Li e entendi o regulamento
+            </button>
         </div>
     </div>
 
-    <a href="https://wa.me/5521993396504" class="whatsapp-float" target="_blank">
+    <a href="https://wa.me/5521975740597" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
     <footer>
-        <p>© 2026 Colégio Força Máxima | Jardim Primavera</p>
+        <p>© 2026 Colégio Força Máxima | Jardim Primavera — Duque de Caxias – RJ</p>
+        <p style="font-size:0.8rem; opacity:0.6;">Rua Lúcia, 15 — Jd. Primavera | <a href="https://wa.me/5521975740597" style="color:var(--fm-yellow);">(21) 97574-0597</a></p>
         <a href="https://www.instagram.com/dualdevs.tech" target="_blank" class="footer-dualdevs-link">
-           POWERED BY DUALDEVS TECH
+            POWERED BY DUALDEVS TECH
         </a>
     </footer>
 
     <script>
-        document.getElementById('leadForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // 1. Gera um número de inscrição baseado no timestamp
-        const agora = new Date();
-        const numeroInscricao = agora.getFullYear().toString() + 
-                                (agora.getMonth() + 1).toString().padStart(2, '0') + 
-                                agora.getDate().toString().padStart(2, '0') + 
-                                agora.getHours().toString().padStart(2, '0') + 
-                                agora.getMinutes().toString().padStart(2, '0') + 
-                                agora.getSeconds().toString().slice(-2);
+        // GERAR NÚMERO DE INSCRIÇÃO
+        function gerarNumero() {
+            const agora = new Date();
+            return 'FM' + agora.getFullYear() +
+                   (agora.getMonth()+1).toString().padStart(2,'0') +
+                   agora.getDate().toString().padStart(2,'0') +
+                   agora.getHours().toString().padStart(2,'0') +
+                   agora.getMinutes().toString().padStart(2,'0') +
+                   agora.getSeconds().toString().padStart(2,'0');
+        }
 
-        // 2. Coleta os dados exatamente como estão no formulário
-        const resp = document.getElementById('nome_resp').value;
-        const email = document.getElementById('email_resp').value;
-        const tel = document.getElementById('tel_resp').value;
-        const crianca = document.getElementById('nome_crianca').value;
-        const categoria = document.getElementById('idade_crianca').value;
+        // MODAL REGULAMENTO
+        function abrirRegulamento() {
+            document.getElementById('modal-regulamento').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function fecharRegulamento() {
+            document.getElementById('modal-regulamento').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('modal-regulamento').addEventListener('click', function(e) {
+            if (e.target === this) fecharRegulamento();
+        });
 
-        // 3. Monta a mensagem completa com todas as informações
-        // O %0A serve para quebrar a linha no WhatsApp
-        const mensagem = `*NOVA INSCRIÇÃO - CORRIDA KIDS 2026*%0A%0A` +
-                         `*Nº Inscrição:* #${numeroInscricao}%0A` +
-                         `--------------------------------%0A` +
-                         `*DADOS DO RESPONSÁVEL*%0A` +
-                         `*Nome:* ${resp}%0A` +
-                         `*WhatsApp:* ${tel}%0A` +
-                         `*E-mail:* ${email}%0A%0A` +
-                         `*DADOS DO ATLETA*%0A` +
-                         `*Nome da Criança:* ${crianca}%0A` +
-                         `*Categoria/Idade:* ${categoria} anos%0A` +
-                         `--------------------------------%0A` +
-                         `_Formulário enviado via Site Oficial_`;
+        // FORMULÁRIO
+        document.getElementById('leadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
 
-        // Telefone de destino
-        const fone = "5521975740597";
-        const url = `https://wa.me/${fone}?text=${mensagem}`;
+            const btn = document.getElementById('btn-enviar');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
 
-        // Alerta visual para o usuário
-        alert("Inscrição #" + numeroInscricao + " gerada com sucesso! Redirecionando para o WhatsApp...");
-        
-        // Abre o WhatsApp e limpa o formulário
-        window.open(url, '_blank');
-        this.reset();
-    });
-</script>
+            const numero = gerarNumero();
+            document.getElementById('numero_inscricao_hidden').value = numero;
+
+            const nome_resp = this.querySelector('[name="nome_responsavel"]').value;
+            const email     = this.querySelector('[name="email"]').value;
+            const tel       = this.querySelector('[name="telefone"]').value;
+            const crianca   = this.querySelector('[name="nome_crianca"]').value;
+            const categoria = this.querySelector('[name="categoria"]').value;
+            const camiseta  = this.querySelector('[name="tamanho_camiseta"]').value;
+            const data_nasc = this.querySelector('[name="data_nascimento"]').value;
+            const parentesco= this.querySelector('[name="parentesco"]').value;
+
+            // Formata data de nascimento
+            const dn = data_nasc ? new Date(data_nasc + 'T12:00:00').toLocaleDateString('pt-BR') : '';
+            const agora = new Date().toLocaleString('pt-BR');
+
+            // Envia para Formspree
+            try {
+                const formData = new FormData(this);
+                formData.set('numero_inscricao', numero);
+
+                const resp = await fetch(this.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (resp.ok) {
+                    // PREENCHER CONFIRMAÇÃO
+                    document.getElementById('conf-numero').textContent    = '#' + numero;
+                    document.getElementById('conf-resp').textContent      = nome_resp;
+                    document.getElementById('conf-email').textContent     = email;
+                    document.getElementById('conf-tel').textContent       = tel;
+                    document.getElementById('conf-crianca').textContent   = crianca + (dn ? ' (nasc. ' + dn + ')' : '');
+                    document.getElementById('conf-categoria').textContent = categoria;
+                    document.getElementById('conf-camiseta').textContent  = camiseta;
+                    document.getElementById('conf-data').textContent      = agora;
+
+                    // ESCONDER FORM, MOSTRAR CONFIRMAÇÃO
+                    document.getElementById('form-wrapper').style.display    = 'none';
+                    document.getElementById('confirmation-screen').style.display = 'block';
+                    document.getElementById('inscricao').scrollIntoView({ behavior: 'smooth' });
+
+                    // WHATSAPP — notificação para a escola
+                    const mensagem =
+                        `*NOVA INSCRIÇÃO — CORRIDA KIDS 2026*%0A%0A` +
+                        `*Nº Inscrição:* #${numero}%0A` +
+                        `*Data/Hora:* ${agora}%0A` +
+                        `━━━━━━━━━━━━━━━━%0A` +
+                        `*RESPONSÁVEL*%0A` +
+                        `Nome: ${nome_resp}%0A` +
+                        `Parentesco: ${parentesco}%0A` +
+                        `WhatsApp: ${tel}%0A` +
+                        `E-mail: ${email}%0A%0A` +
+                        `*ATLETA*%0A` +
+                        `Nome: ${crianca}%0A` +
+                        `Nasc.: ${dn}%0A` +
+                        `Categoria: ${categoria}%0A` +
+                        `Camiseta: ${camiseta}%0A` +
+                        `━━━━━━━━━━━━━━━━%0A` +
+                        `_Enviado via Site Corrida Kids 2026_`;
+
+                    setTimeout(() => {
+                        window.open(`https://wa.me/5521975740597?text=${mensagem}`, '_blank');
+                    }, 1500);
+
+                } else {
+                    throw new Error('Erro no envio');
+                }
+            } catch (err) {
+                alert('Ocorreu um erro ao enviar sua inscrição. Por favor, tente novamente ou entre em contato pelo WhatsApp (21) 97574-0597.');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar Inscrição';
+            }
+        });
+    </script>
+</body>
+</html>
